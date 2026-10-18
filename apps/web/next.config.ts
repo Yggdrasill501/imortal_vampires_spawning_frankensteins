@@ -9,6 +9,14 @@ if (existsSync(rootEnv)) {
 }
 
 const nextConfig: NextConfig = {
+  // The public home is the Groundtruth landing page, a static file in public/.
+  async rewrites() {
+    return {
+      beforeFiles: [{ source: "/", destination: "/landing.html" }],
+      afterFiles: [],
+      fallback: [],
+    };
+  },
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {

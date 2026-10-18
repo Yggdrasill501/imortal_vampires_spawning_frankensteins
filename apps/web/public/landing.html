@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Groundtruth — Know how your company actually works</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f7f4ee; --bg-2:#efebe2; --ink:#1d1c19; --ink-2:#55524a; --ink-3:#8b867a;
+  --line:#e2ddd1; --card:#fffdf8; --accent:#2f5d3a; --accent-2:#5c9a63; --accent-soft:#dfe9dc; --hl:#f3e6a8;
+  --serif:"Instrument Serif",Georgia,serif; --sans:"Inter",system-ui,sans-serif; --mono:"IBM Plex Mono",monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+.mono{font-family:var(--mono)}
+
+.progress{position:fixed;top:0;left:0;height:2px;background:var(--accent);width:0;z-index:50}
+nav{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(10px)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:600}
+.logo i{width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 35%,var(--accent-2),var(--accent))}
+.links{display:flex;gap:32px;font-size:14px;color:var(--ink-2)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:999px;font-size:14px;font-weight:500;transition:transform .15s,background .15s}
+.btn-dark{background:var(--ink);color:var(--bg)}
+.btn-dark:hover{transform:translateY(-1px);background:#000}
+.btn-ghost{border:1px solid var(--line);background:var(--card)}
+
+/* hero */
+.hero{padding:88px 0 0;text-align:center}
+.pill{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--ink-2);background:var(--card);border:1px solid var(--line);padding:6px 14px;border-radius:999px;margin-bottom:30px}
+.pill b{width:7px;height:7px;border-radius:50%;background:var(--accent-2);box-shadow:0 0 0 4px var(--accent-soft)}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(46px,7.6vw,96px);line-height:.98;letter-spacing:-.02em;max-width:940px;margin:0 auto}
+h1 em{color:var(--accent)}
+.lede{font-size:clamp(17px,2vw,20px);color:var(--ink-2);max-width:620px;margin:26px auto 0}
+.ctas{display:flex;gap:12px;justify-content:center;margin-top:34px;flex-wrap:wrap}
+.fine{margin-top:16px;font-size:13px;color:var(--ink-3)}
+
+.stage{perspective:1600px;margin-top:64px}
+.mock{max-width:1060px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 40px 90px -30px rgba(40,35,20,.28);overflow:hidden;text-align:left;transform-origin:50% 0;transform:rotateX(14deg) scale(.94);will-change:transform}
+.bar{display:flex;align-items:center;gap:8px;padding:14px 18px;border-bottom:1px solid var(--line);font-size:13px;color:var(--ink-3)}
+.bar i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.bar span{margin-left:10px}
+.mock-body{display:grid;grid-template-columns:220px 1fr 1fr;min-height:380px}
+.side{border-right:1px solid var(--line);padding:20px;font-size:13px;background:var(--bg)}
+.side .lab{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-3);margin:6px 0 10px}
+.side div.t{padding:7px 10px;border-radius:8px;display:flex;justify-content:space-between;color:var(--ink-2)}
+.side div.t.on{background:var(--card);color:var(--ink);box-shadow:0 1px 0 var(--line)}
+.side div.t span{font-family:var(--mono);font-size:11px;color:var(--ink-3)}
+.transcript{padding:24px;border-right:1px solid var(--line);font-size:14px}
+.msg{margin-bottom:16px}
+.msg b{display:block;font-size:12px;color:var(--ink-3);font-weight:600;margin-bottom:2px}
+.msg.ai b{color:var(--accent)}
+mark{background:var(--hl);border-radius:3px;padding:0 3px}
+.finds{padding:24px;background:linear-gradient(180deg,var(--card),var(--bg))}
+.f{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:10px}
+.f h4{font-size:14px;font-weight:600;display:flex;justify-content:space-between;gap:10px}
+.f h4 span{color:var(--accent);font-family:var(--mono);font-size:12px;font-weight:500;white-space:nowrap}
+.f p{font-size:12.5px;color:var(--ink-2);margin-top:3px}
+.meter{height:5px;background:var(--bg-2);border-radius:9px;margin-top:10px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--accent)}
+
+/* manifesto word reveal */
+.manifesto{padding:160px 0 140px}
+.manifesto p{font-family:var(--serif);font-size:clamp(32px,4.4vw,58px);line-height:1.12;letter-spacing:-.015em;max-width:1000px}
+.manifesto p span{opacity:.16;transition:opacity .25s}
+.manifesto p span.lit{opacity:1}
+.manifesto p span.acc.lit{color:var(--accent)}
+
+/* scrollytelling */
+.story-head{text-align:left;margin-bottom:24px}
+.eyebrow{font-size:13px;font-weight:600;color:var(--accent);margin-bottom:14px}
+h2{font-family:var(--serif);font-weight:400;font-size:clamp(36px,5vw,60px);line-height:1.04;letter-spacing:-.015em;max-width:760px}
+.sub{color:var(--ink-2);font-size:18px;max-width:600px;margin-top:18px}
+.story{display:grid;grid-template-columns:1fr 1.25fr;gap:64px;margin-top:40px}
+.steps .step{min-height:78vh;display:flex;flex-direction:column;justify-content:center;opacity:.28;transition:opacity .4s}
+.steps .step.active{opacity:1}
+.step .n{font-family:var(--mono);font-size:12px;color:var(--accent)}
+.step h3{font-family:var(--serif);font-weight:400;font-size:40px;line-height:1.05;margin:12px 0 12px}
+.step p{color:var(--ink-2);font-size:17px;max-width:420px}
+.step .mobile-screen{display:none}
+.sticky{position:sticky;top:calc(50vh - 230px);height:460px}
+.screen-frame{position:relative;height:100%;background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 30px 70px -30px rgba(40,35,20,.25);overflow:hidden}
+.screen{position:absolute;inset:0;padding:28px;opacity:0;transform:translateY(16px) scale(.985);transition:opacity .5s,transform .5s;pointer-events:none}
+.screen.on{opacity:1;transform:none}
+.screen .lab{font-family:var(--mono);font-size:11px;color:var(--ink-3);text-transform:uppercase;letter-spacing:.08em;margin-bottom:18px;display:flex;justify-content:space-between}
+.screen .lab b{color:var(--accent);font-weight:500}
+/* screen 1 */
+.wave{display:flex;align-items:center;gap:3px;height:36px;margin:8px 0 22px}
+.wave i{width:4px;border-radius:3px;background:var(--accent-2);animation:w 1.1s ease-in-out infinite}
+@keyframes w{0%,100%{height:20%}50%{height:100%}}
+/* screen 2: map */
+.screen svg{width:100%;height:auto}
+.nd rect{fill:var(--bg);stroke:var(--line)}
+.nd text{font-family:var(--sans);font-size:12px;fill:var(--ink)}
+.nd .h{font-family:var(--mono);font-size:10px;fill:var(--ink-3)}
+.nd.hot rect{fill:#fbf3d4;stroke:#d9c26a}
+.nd.hot .h{fill:#8a6d10}
+.ed{fill:none;stroke:var(--ink-3);stroke-width:1.2}
+.ed.hot{stroke:#c9a83e;stroke-dasharray:4 5;animation:flow 1.2s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-18}}
+/* screen 3: table */
+.rk{display:grid;grid-template-columns:28px 1fr 80px;gap:12px;align-items:center;padding:13px 0;border-top:1px solid var(--line);font-size:14px}
+.rk:first-of-type{border-top:0}
+.rk .i{font-family:var(--mono);color:var(--ink-3);font-size:12px}
+.rk small{display:block;color:var(--ink-3);font-size:12px}
+.rk .v{font-family:var(--mono);text-align:right;color:var(--accent)}
+.rk .meter{grid-column:2/4;margin-top:0}
+/* screen 4: run log */
+.log{font-family:var(--mono);font-size:12.5px;display:grid;gap:8px}
+.log div{display:flex;gap:12px;padding:10px 12px;background:var(--bg);border-radius:8px;align-items:center}
+.log .s{font-size:10px;padding:2px 7px;border-radius:99px;background:var(--accent-soft);color:var(--accent);white-space:nowrap}
+.log .s.w{background:#fbf0d0;color:#8a6d10}
+.log .tm{color:var(--ink-3);margin-left:auto}
+.saved{margin-top:20px;display:flex;justify-content:space-between;align-items:end;border-top:1px solid var(--line);padding-top:16px}
+.saved b{font-family:var(--serif);font-size:44px;font-weight:400;line-height:1;color:var(--accent)}
+.saved span{font-size:13px;color:var(--ink-3)}
+
+/* counters */
+.numbers{border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:80px}
+.numbers .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.numbers div.c{padding:40px 24px;border-left:1px solid var(--line)}
+.numbers div.c:first-child{border-left:0}
+.numbers b{font-family:var(--serif);font-weight:400;font-size:56px;line-height:1;display:block}
+.numbers div.c>span{font-size:14px;color:var(--ink-2);display:block;margin-top:10px}
+
+/* privacy */
+section.pad{padding:130px 0}
+.priv{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:56px}
+.pc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px}
+.pc .ic{width:38px;height:38px;border-radius:10px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;margin-bottom:22px}
+.pc h4{font-size:16px;font-weight:600;margin-bottom:6px}
+.pc p{font-size:14px;color:var(--ink-2)}
+
+.layers{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:56px}
+.layer{border-top:2px solid var(--ink);padding-top:22px}
+.layer small{font-family:var(--mono);font-size:11px;color:var(--ink-3);text-transform:uppercase;letter-spacing:.08em}
+.layer h3{font-family:var(--serif);font-weight:400;font-size:34px;margin:8px 0 10px}
+.layer p{color:var(--ink-2);font-size:15px}
+.layer .who{font-size:13px;margin-top:14px;color:var(--accent);font-weight:500}
+
+.final{background:var(--ink);color:var(--bg);border-radius:28px;margin:0 16px 16px;padding:130px 24px;text-align:center}
+.final h2{margin:0 auto;max-width:820px}
+.final p{color:#b9b4a8;max-width:560px;margin:20px auto 34px;font-size:18px}
+.final .btn{background:var(--bg);color:var(--ink)}
+footer{padding:28px 0 40px;font-size:13px;color:var(--ink-3)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+/* reveal */
+.js .rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.js .rv.in{opacity:1;transform:none}
+
+@media (max-width:900px){
+  .links{display:none}
+  .mock-body{grid-template-columns:1fr}
+  .side,.finds{display:none}
+  .transcript{border-right:0}
+  .story{grid-template-columns:1fr;gap:0}
+  .sticky{display:none}
+  .steps .step{min-height:auto;opacity:1;padding:36px 0;border-top:1px solid var(--line)}
+  .step .mobile-screen{display:block;position:relative;height:380px;margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+  .step .mobile-screen .screen{opacity:1;transform:none;padding:20px}
+  .numbers .wrap,.priv{grid-template-columns:1fr 1fr}
+  .numbers div.c:nth-child(3){border-left:0}
+  .numbers div.c{border-top:1px solid var(--line)}
+  .layers{grid-template-columns:1fr}
+  .manifesto{padding:100px 0}
+  section.pad{padding:90px 0}
+}
+@media (max-width:520px){.priv{grid-template-columns:1fr}.numbers b{font-size:42px}}
+@media (prefers-reduced-motion:reduce){
+  .mock{transform:none!important}
+  .js .rv{opacity:1;transform:none;transition:none}
+  .manifesto p span{opacity:1}
+  .wave i,.ed.hot{animation:none}
+}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+
+<nav><div class="wrap">
+  <a href="#" class="logo"><i></i>Groundtruth</a>
+  <div class="links"><a href="#how">How it works</a><a href="#privacy">Privacy</a><a href="#after">After the audit</a></div>
+  <a href="#book" class="btn btn-dark">Book a call</a>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <div class="pill"><b></b>Design partner programme · 3 places in CZ &amp; SK</div>
+  <h1>Know how your company <em>actually</em> works.</h1>
+  <p class="lede">Groundtruth interviews every team, maps where the hours really go, and gives leadership a ranked plan of what to automate, with the ROI attached.</p>
+  <div class="ctas"><a href="#book" class="btn btn-dark">Book a 20-minute call →</a><a href="#how" class="btn btn-ghost">See how it works</a></div>
+  <p class="fine">Two weeks. No system access. No integration project.</p>
+
+  <div class="stage"><div class="mock" id="mock">
+    <div class="bar"><i></i><i></i><i></i><span>Operations audit · Week 1 of 2</span></div>
+    <div class="mock-body">
+      <div class="side">
+        <div class="lab">Teams</div>
+        <div class="t on">Dispatch <span>11/11</span></div>
+        <div class="t">Finance <span>6/8</span></div>
+        <div class="t">Customer service <span>9/12</span></div>
+        <div class="t">Customs <span>2/2</span></div>
+        <div class="t">Purchasing <span>0/5</span></div>
+      </div>
+      <div class="transcript">
+        <div class="msg ai"><b>Groundtruth</b>Walk me through what happens when a new transport order arrives.</div>
+        <div class="msg"><b>Dispatcher</b>It comes in by email, usually a PDF. I <mark>copy the addresses and weights into our TMS by hand</mark>, then email three carriers for a price.</div>
+        <div class="msg ai"><b>Groundtruth</b>How many of those on a normal day?</div>
+        <div class="msg"><b>Dispatcher</b>Forty, maybe fifty. <mark>Half my morning is just retyping.</mark></div>
+      </div>
+      <div class="finds">
+        <div class="f"><h4>Manual order entry <span>19 h/wk</span></h4><p>9 of 11 dispatchers · rule-based</p><div class="meter"><i style="width:86%"></i></div></div>
+        <div class="f"><h4>Carrier price requests <span>11 h/wk</span></h4><p>Same 3-carrier email per order</p><div class="meter"><i style="width:58%"></i></div></div>
+        <div class="f"><h4>Invoice vs delivery <span>7 h/wk</span></h4><p>Finance + dispatch, done twice</p><div class="meter"><i style="width:38%"></i></div></div>
+      </div>
+    </div>
+  </div></div>
+</div></header>
+
+<section class="manifesto"><div class="wrap">
+  <p id="manifesto">Your systems record what happened. They don't record the copying, the chasing, the checking and the "I just email Petra". That work lives in people's heads, so the only way to find it is to ask them.</p>
+</div></section>
+
+<section id="how"><div class="wrap">
+  <div class="story-head rv">
+    <div class="eyebrow">How it works</div>
+    <h2>From conversations to automation in four steps.</h2>
+  </div>
+  <div class="story">
+    <div class="steps" id="steps">
+      <div class="step" data-step="0">
+        <span class="n">01 — Interview</span>
+        <h3>Twenty minutes with every person.</h3>
+        <p>AI-led conversations in Czech, Slovak or English, on each person's own schedule. No workshops, no consultants on site.</p>
+        <div class="mobile-screen"></div>
+      </div>
+      <div class="step" data-step="1">
+        <span class="n">02 — Map</span>
+        <h3>One map of how work really flows.</h3>
+        <p>Every answer is merged into a single process map. Hand-offs, retyping and waiting time light up on their own.</p>
+        <div class="mobile-screen"></div>
+      </div>
+      <div class="step" data-step="2">
+        <span class="n">03 — Rank</span>
+        <h3>The five things worth automating.</h3>
+        <p>Each opportunity is ranked by hours saved and payback, with the evidence behind it. Ready for a board meeting.</p>
+        <div class="mobile-screen"></div>
+      </div>
+      <div class="step" data-step="3">
+        <span class="n">04 — Automate</span>
+        <h3>Agents take the repetitive part.</h3>
+        <p>If you choose, our agents take over the work we found. People only see the exceptions, and we measure the hours we promised.</p>
+        <div class="mobile-screen"></div>
+      </div>
+    </div>
+
+    <div class="sticky"><div class="screen-frame" id="frame">
+      <div class="screen on" data-screen="0">
+        <div class="lab"><span>Interview · Dispatch</span><b>● Live</b></div>
+        <div class="wave" aria-hidden="true"></div>
+        <div class="msg ai"><b>Groundtruth</b>Which part of your day feels most repetitive?</div>
+        <div class="msg"><b>Dispatcher</b>Asking carriers for prices. <mark>The same email, three times, for every order.</mark></div>
+        <div class="msg ai"><b>Groundtruth</b>Roughly how long does each round take?</div>
+        <div class="msg"><b>Dispatcher</b>Ten, fifteen minutes with the replies.</div>
+      </div>
+      <div class="screen" data-screen="1">
+        <div class="lab"><span>Process map · Order to invoice</span><b>38 interviews</b></div>
+        <svg viewBox="0 0 520 330" aria-label="Process map">
+          <path class="ed" d="M120 55 C170 55 170 130 210 130"/>
+          <path class="ed hot" d="M120 55 C170 55 170 40 380 40" />
+          <path class="ed" d="M320 130 C360 130 360 150 380 150"/>
+          <path class="ed hot" d="M320 250 C360 250 360 270 380 270"/>
+          <path class="ed" d="M265 155 L265 225"/>
+          <g class="nd"><rect x="10" y="33" width="110" height="44" rx="8"/><text x="22" y="53">Order email</text><text class="h" x="22" y="67">inbound · 45/day</text></g>
+          <g class="nd hot"><rect x="210" y="106" width="110" height="48" rx="8"/><text x="222" y="126">Retype to TMS</text><text class="h" x="222" y="142">19 h / week</text></g>
+          <g class="nd hot"><rect x="380" y="16" width="130" height="48" rx="8"/><text x="392" y="36">Carrier quotes ×3</text><text class="h" x="392" y="52">11 h / week</text></g>
+          <g class="nd"><rect x="380" y="128" width="130" height="44" rx="8"/><text x="392" y="148">Dispatch</text><text class="h" x="392" y="162">core work</text></g>
+          <g class="nd"><rect x="210" y="226" width="110" height="48" rx="8"/><text x="222" y="246">Delivery</text><text class="h" x="222" y="262">POD scan</text></g>
+          <g class="nd hot"><rect x="380" y="246" width="130" height="48" rx="8"/><text x="392" y="266">Invoice matching</text><text class="h" x="392" y="282">7 h / week</text></g>
+        </svg>
+      </div>
+      <div class="screen" data-screen="2">
+        <div class="lab"><span>Top opportunities</span><b>Sample · illustrative</b></div>
+        <div class="rk"><span class="i">01</span><div>Order intake from email &amp; PDF<small>Dispatch · high confidence</small></div><span class="v">€24k</span><div class="meter"><i style="width:92%"></i></div></div>
+        <div class="rk"><span class="i">02</span><div>Carrier price requests<small>Dispatch · high confidence</small></div><span class="v">€14k</span><div class="meter"><i style="width:58%"></i></div></div>
+        <div class="rk"><span class="i">03</span><div>Invoice-to-delivery matching<small>Finance · medium</small></div><span class="v">€9k</span><div class="meter"><i style="width:38%"></i></div></div>
+        <div class="rk"><span class="i">04</span><div>Client status replies<small>Customer service · medium</small></div><span class="v">€7.5k</span><div class="meter"><i style="width:30%"></i></div></div>
+      </div>
+      <div class="screen" data-screen="3">
+        <div class="lab"><span>Agent · Order intake</span><b>● Running</b></div>
+        <div class="log">
+          <div><span class="s">Done</span>Order #4471 read from PDF, entered in TMS<span class="tm">08:02</span></div>
+          <div><span class="s">Done</span>3 carrier quotes requested<span class="tm">08:02</span></div>
+          <div><span class="s">Done</span>Order #4472 entered in TMS<span class="tm">08:05</span></div>
+          <div><span class="s w">Review</span>Weight missing on #4473, sent to Jana<span class="tm">08:09</span></div>
+          <div><span class="s">Done</span>Order #4474 entered in TMS<span class="tm">08:11</span></div>
+        </div>
+        <div class="saved"><div><span>Hours returned to dispatch this week</span></div><b>16.5 h</b></div>
+      </div>
+    </div></div>
+  </div>
+</div></section>
+
+<div class="numbers"><div class="wrap">
+  <div class="c rv"><b><span data-count="2">0</span> weeks</b><span>from kickoff to board-ready report</span></div>
+  <div class="c rv"><b><span data-count="20">0</span> min</b><span>per employee interview</span></div>
+  <div class="c rv"><b><span data-count="0">0</span></b><span>integrations or system access</span></div>
+  <div class="c rv"><b><span data-count="100">0</span>%</b><span>of individual answers kept anonymous</span></div>
+</div></div>
+
+<section class="pad" id="privacy"><div class="wrap">
+  <div class="rv"><div class="eyebrow">Privacy by design</div><h2>Honest answers need private answers.</h2><p class="sub">People only describe how work really happens if they trust it won't be used against them.</p></div>
+  <div class="priv">
+    <div class="pc rv"><div class="ic">◐</div><h4>Anonymised</h4><p>Leadership sees patterns across teams, never who said what.</p></div>
+    <div class="pc rv"><div class="ic">◎</div><h4>No system access</h4><p>We only talk to your people. Nothing for IT to approve.</p></div>
+    <div class="pc rv"><div class="ic">▣</div><h4>EU data, NDA first</h4><p>GDPR-first, stored in the EU, NDA before interview one.</p></div>
+    <div class="pc rv"><div class="ic">✦</div><h4>Value for everyone</h4><p>Each person gets private suggestions for their own day.</p></div>
+  </div>
+</div></section>
+
+<section class="pad" id="after" style="padding-top:0"><div class="wrap">
+  <div class="rv"><div class="eyebrow">After the audit</div><h2>The audit is where it starts.</h2></div>
+  <div class="layers">
+    <div class="layer rv"><small>Step 1</small><h3>Audit</h3><p>Interviews, process map and ranked automation plan in two weeks.</p><div class="who">Fixed fee</div></div>
+    <div class="layer rv"><small>Step 2</small><h3>Assistant</h3><p>A private assistant for every employee that keeps the map current.</p><div class="who">Per seat</div></div>
+    <div class="layer rv"><small>Step 3</small><h3>Automation</h3><p>Agents run the work the audit found, measured against promised hours.</p><div class="who">Subscription</div></div>
+  </div>
+</div></section>
+
+<div class="final" id="book">
+  <h2 class="rv">See where your company's time goes.</h2>
+  <p class="rv">Three design partners in Czechia and Slovakia this year. The first call takes twenty minutes and asks nothing of IT.</p>
+  <a href="mailto:filipzitny@proton.me" class="btn rv">Book a 20-minute call →</a>
+</div>
+<footer><div class="wrap"><span>© 2026 Groundtruth · Prague</span><span>Privacy · Security · Contact</span></div></footer>
+
+<script>
+document.documentElement.classList.add('js');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp = (v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+
+// waveform bars
+const wave=document.querySelector('.wave');
+for(let i=0;i<34;i++){const b=document.createElement('i');b.style.animationDelay=(Math.random()*-1.1)+'s';wave.appendChild(b)}
+
+// manifesto words
+const man=document.getElementById('manifesto');
+const accent=['copying,','chasing,','checking','heads,','ask'];
+man.innerHTML=man.textContent.trim().split(/\s+/).map(w=>`<span${accent.includes(w)?' class="acc"':''}>${w}</span>`).join(' ');
+const words=[...man.querySelectorAll('span')];
+
+// mobile: clone screens into each step
+document.querySelectorAll('.step').forEach(s=>{
+  const src=document.querySelector(`.screen[data-screen="${s.dataset.step}"]`);
+  const c=src.cloneNode(true);c.classList.add('on');s.querySelector('.mobile-screen').appendChild(c);
+});
+
+// step activation
+const screens=document.querySelectorAll('#frame .screen');
+const steps=document.querySelectorAll('#steps .step');
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting)return;
+  steps.forEach(s=>s.classList.toggle('active',s===e.target));
+  screens.forEach(sc=>sc.classList.toggle('on',sc.dataset.screen===e.target.dataset.step));
+}),{rootMargin:'-45% 0px -45% 0px'});
+steps.forEach(s=>io.observe(s));
+steps[0].classList.add('active');
+
+// reveal + counters
+const rio=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting)return;
+  e.target.classList.add('in');
+  e.target.querySelectorAll('[data-count]').forEach(n=>{
+    const to=+n.dataset.count;if(reduce||to===0){n.textContent=to;return}
+    const t0=performance.now();
+    const tick=t=>{const p=clamp((t-t0)/1200);n.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(tick)};
+    requestAnimationFrame(tick);
+  });
+  rio.unobserve(e.target);
+}),{threshold:.2});
+document.querySelectorAll('.rv').forEach(el=>rio.observe(el));
+
+// scroll-driven: progress, hero tilt, manifesto
+const mock=document.getElementById('mock'), prog=document.getElementById('progress');
+function onScroll(){
+  const vh=innerHeight, y=scrollY;
+  prog.style.width=(y/(document.documentElement.scrollHeight-vh)*100)+'%';
+  if(!reduce){
+    const p=clamp(y/(vh*.55));
+    mock.style.transform=`rotateX(${(1-p)*14}deg) scale(${.94+.06*p})`;
+    const r=man.getBoundingClientRect();
+    const mp=clamp((vh*.8-r.top)/(r.height+vh*.25));
+    const n=Math.floor(mp*words.length);
+    words.forEach((w,i)=>w.classList.toggle('lit',i<n));
+  }
+}
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
+</script>
+</body>
+</html>
